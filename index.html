@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTML Test Site</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1d252f;
+        --muted: #5c6673;
+        --paper: #fbfaf7;
+        --line: #d9d3c8;
+        --blue: #2563eb;
+        --green: #0f766e;
+        --gold: #c4841d;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          linear-gradient(135deg, rgba(37, 99, 235, 0.09), transparent 38%),
+          linear-gradient(315deg, rgba(15, 118, 110, 0.12), transparent 34%),
+          var(--paper);
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 24px clamp(20px, 5vw, 72px);
+        border-bottom: 1px solid rgba(29, 37, 47, 0.08);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+      }
+
+      .mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 8px;
+        color: var(--white);
+        background: var(--blue);
+        box-shadow: 0 12px 24px rgba(37, 99, 235, 0.24);
+      }
+
+      nav {
+        display: flex;
+        gap: 18px;
+        font-size: 0.95rem;
+      }
+
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      main {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+        align-items: center;
+        gap: clamp(28px, 5vw, 68px);
+        min-height: 72vh;
+        padding: 56px 0 42px;
+      }
+
+      h1 {
+        max-width: 720px;
+        margin: 0;
+        font-size: clamp(3rem, 8vw, 6.75rem);
+        line-height: 0.9;
+        letter-spacing: 0;
+      }
+
+      .hero p {
+        max-width: 600px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        line-height: 1.65;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        color: var(--white);
+        background: var(--ink);
+        font-weight: 750;
+        text-decoration: none;
+      }
+
+      .button.secondary {
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.68);
+        border-color: var(--line);
+      }
+
+      .preview {
+        position: relative;
+        min-height: 420px;
+        border: 1px solid rgba(29, 37, 47, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--white);
+        box-shadow: 0 28px 70px rgba(29, 37, 47, 0.13);
+      }
+
+      .preview img {
+        width: 100%;
+        height: 100%;
+        min-height: 420px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .status {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 14px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(29, 37, 47, 0.12);
+        backdrop-filter: blur(10px);
+      }
+
+      .status strong {
+        display: block;
+      }
+
+      .status span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .pulse {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: var(--green);
+        box-shadow: 0 0 0 8px rgba(15, 118, 110, 0.14);
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        padding: 16px 0 60px;
+      }
+
+      .feature {
+        min-height: 150px;
+        padding: 22px;
+        border: 1px solid rgba(29, 37, 47, 0.1);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.62);
+      }
+
+      .feature b {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 1.05rem;
+      }
+
+      .feature p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      footer {
+        padding: 26px 20px 36px;
+        color: var(--muted);
+        text-align: center;
+        border-top: 1px solid rgba(29, 37, 47, 0.08);
+      }
+
+      @media (max-width: 820px) {
+        header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        nav {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+          padding-top: 44px;
+        }
+
+        .preview,
+        .preview img {
+          min-height: 320px;
+        }
+
+        .features {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand" aria-label="HTML Test Site">
+        <span class="mark">H</span>
+        <span>HTML Test Site</span>
+      </div>
+      <nav aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#status">Status</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title">Your test page is live.</h1>
+          <p>
+            This is a clean, responsive single-page HTML site built for quick testing.
+            It includes layout, navigation, visual media, and mobile-friendly sections.
+          </p>
+          <div class="actions">
+            <a class="button" href="#features">View Features</a>
+            <a class="button secondary" href="#status">Check Status</a>
+          </div>
+        </div>
+
+        <figure class="preview" id="status" aria-label="Website preview">
+          <img
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80"
+            alt="Bright desk workspace with a laptop and notebook"
+          />
+          <figcaption class="status">
+            <span>
+              <strong>Local server running</strong>
+              Ready for browser testing
+            </span>
+            <span class="pulse" aria-hidden="true"></span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="features" id="features" aria-label="Page features">
+        <article class="feature">
+          <b>Responsive</b>
+          <p>The layout adapts from desktop to mobile while keeping spacing and text readable.</p>
+        </article>
+        <article class="feature">
+          <b>Self-contained</b>
+          <p>All page structure and styling live in one HTML file, so it is easy to move or edit.</p>
+        </article>
+        <article class="feature">
+          <b>Ready to test</b>
+          <p>Use the local URL to preview the page in your browser and validate changes instantly.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      Built from <code>index.html</code> for your local test site.
+    </footer>
+  </body>
+</html>
